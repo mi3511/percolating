@@ -1,0 +1,815 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Percol Capital</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Marcellus+SC&display=swap">
+<style>
+/* Layout: full-bleed alternating bands, navy and cream, over a single 1120px measure.
+   A brass hairline carries the eye between them. */
+:root{
+  --navy:#5A4BA5; --navy-deep:#3C3173; --navy-mid:#7265BD;
+  --cream:#FAF8FD; --cream-2:#F0EDF9;
+  --brass:#C8102E; --brass-lt:#C8102E;
+  --onviolet:#EFECFA; --onviolet-2:#CFC8E8; --onviolet-3:#A79FCC;
+  --ink:#16131F; --ink-soft:#514B63; --ink-faint:#817A93;
+  --rule:#E1DBEF; --rule-dk:rgba(255,255,255,.20);
+  --serif:"Spectral",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);
+     font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.band{width:100%}
+.band.navy{background:var(--navy);color:var(--onviolet)}
+.band.navy-deep{background:var(--navy-deep);color:var(--onviolet-2)}
+.band.cream2{background:var(--cream-2)}
+.wrap{max-width:1120px;margin:0 auto;
+      padding-left:max(20px,env(safe-area-inset-left,0px));
+      padding-right:max(20px,env(safe-area-inset-right,0px));
+      padding-block:clamp(56px,8vw,104px)}
+
+/* nav */
+#topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy-deep);
+        border-bottom:1px solid var(--rule-dk)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--navy-deep)}
+.navin{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;
+       padding-left:max(20px,env(safe-area-inset-left,0px));
+       padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:16px}
+.mark{display:inline-flex;align-items:center;gap:12px;font-family:'Marcellus SC',var(--serif);font-weight:400;font-size:15px;letter-spacing:.32em;color:var(--cream);
+      text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.mark .dot{color:var(--brass-lt)}
+.navlinks{display:flex;gap:26px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a{font-size:12.5px;color:var(--onviolet-2);text-decoration:none;letter-spacing:.01em;
+            padding-bottom:2px;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.navlinks a:hover,.navlinks a:focus-visible{color:var(--brass-lt);border-color:var(--brass-lt)}
+@media(max-width:760px){.navlinks{display:none}}
+
+/* type */
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;
+         color:var(--brass);display:flex;align-items:center;gap:14px}
+.eyebrow .num{color:var(--ink-faint)}
+.band.navy .eyebrow,.band.navy-deep .eyebrow{color:var(--onviolet-2)}
+.band.navy .eyebrow .num,.band.navy-deep .eyebrow .num{color:var(--onviolet-3)}
+h1{font-family:var(--serif);font-weight:600;letter-spacing:-.018em;line-height:1.02;
+   font-size:clamp(40px,6.4vw,76px);margin:22px 0 0;text-wrap:balance}
+h1 em{font-style:italic;color:var(--brass-lt);font-weight:500}
+h2{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.08;
+   font-size:clamp(30px,4.2vw,47px);margin:20px 0 0;max-width:15ch;text-wrap:balance}
+.lede{font-size:clamp(15px,1.5vw,17px);color:var(--ink-soft);margin-top:20px;max-width:62ch;line-height:1.62}
+.band.navy .lede,.band.navy-deep .lede{color:#BDB5DC}
+.hr{height:1px;background:var(--rule);border:0;margin:0}
+.band.navy .hr,.band.navy-deep .hr{background:var(--rule-dk)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:48px;align-items:center}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:28px}}
+.hero .sub{font-size:16px;color:#BDB5DC;margin-top:26px;max-width:46ch}
+.tri{width:100%;height:auto;max-width:330px;justify-self:end}
+@media(max-width:900px){.tri{justify-self:start;max-width:260px}}
+.tri .edge{fill:none;stroke:var(--onviolet-2);stroke-width:3;stroke-linecap:round;
+           stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s .3s cubic-bezier(.65,0,.35,1) forwards}
+.tri .node{fill:#FFFFFF;opacity:0;animation:fade .5s ease forwards}
+.tri .n1{animation-delay:.2s}.tri .n2{animation-delay:1.1s}.tri .n3{animation-delay:1.9s}
+.tri .city-red{fill:#C8102E}
+.tri .ring{fill:none;stroke:#FFFFFF;stroke-width:1;opacity:0;animation:fade 1s 2.2s ease forwards}
+.tri text{font-family:var(--mono);font-size:10px;letter-spacing:.22em;fill:var(--onviolet);text-transform:uppercase;
+          opacity:0;animation:fade 1s 2.3s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+  .tri .edge{animation:none;stroke-dashoffset:0}
+  .tri .node,.tri .ring,.tri text{animation:none;opacity:1}
+}
+
+/* fact strip */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(40px,5vw,64px);
+       border-top:1px solid var(--rule-dk)}
+@media(max-width:860px){.facts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.facts{grid-template-columns:1fr}}
+.fact{padding:22px 26px 4px;border-left:1px solid var(--rule-dk);min-width:0}
+.fact:first-child{padding-left:0;border-left:0}
+@media(max-width:860px){.fact:nth-child(3){padding-left:0;border-left:0}}
+@media(max-width:430px){.fact{padding-left:0;border-left:0;border-top:1px solid var(--rule-dk)}
+  .fact:first-child{border-top:0}}
+.fact .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--onviolet-3)}
+.fact .v{font-family:var(--serif);font-size:clamp(19px,2.1vw,24px);font-weight:600;margin-top:8px;color:#fff;line-height:1.15}
+
+/* big stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:clamp(36px,4.5vw,54px);
+       border-top:1px solid var(--rule)}
+@media(max-width:700px){.stats{grid-template-columns:1fr}}
+.band.navy .stats,.band.navy-deep .stats{border-top-color:var(--rule-dk)}
+.stat{padding:26px 30px 0;border-left:1px solid var(--rule);min-width:0}
+.band.navy .stat{border-left-color:var(--rule-dk)}
+.stat:first-child{padding-left:0;border-left:0}
+@media(max-width:700px){.stat{padding-left:0;border-left:0;border-top:1px solid var(--rule);padding-top:22px}
+  .band.navy .stat{border-top-color:var(--rule-dk)}
+  .stat:first-child{border-top:0;padding-top:26px}}
+.stat .big{font-family:var(--serif);font-weight:600;font-size:clamp(40px,5.6vw,62px);line-height:1;
+           letter-spacing:-.025em;color:var(--brass)}
+.band.navy .stat .big{color:var(--brass-lt)}
+.stat .cap{font-family:var(--mono);font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;
+           color:var(--ink-faint);margin-top:16px;line-height:1.7;max-width:30ch}
+.band.navy .stat .cap{color:var(--onviolet-3)}
+
+/* table */
+.tablehead{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;
+           margin-top:clamp(52px,6vw,84px)}
+.tablehead h3{font-family:var(--serif);font-weight:600;font-size:clamp(20px,2.3vw,26px);margin:0;letter-spacing:-.01em}
+.tablehead .note{font-family:var(--mono);font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--brass)}
+.tscroll{overflow-x:auto;margin-top:20px}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);
+   text-align:left;font-weight:400;padding:0 14px 12px 0;border-bottom:1px solid var(--rule)}
+th:last-child,td:last-child{text-align:right;padding-right:0}
+td{padding:15px 14px 15px 0;border-bottom:1px solid var(--rule);font-size:14.5px;color:var(--ink-soft);vertical-align:top}
+tbody tr{transition:background .18s}
+tbody tr:hover{background:rgba(200,16,46,.05)}
+td.co{color:var(--ink);font-weight:500}
+td.yr{font-family:var(--mono);font-size:13px;color:var(--ink-faint)}
+
+/* pull quote */
+.pull{font-family:var(--serif);font-style:italic;font-weight:500;color:var(--brass-lt);
+      font-size:clamp(20px,2.7vw,30px);line-height:1.3;margin-top:clamp(44px,5vw,66px);max-width:24ch}
+
+/* approach */
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:clamp(36px,4.5vw,52px)}
+@media(max-width:940px){.four{grid-template-columns:repeat(2,1fr);gap:30px}}
+@media(max-width:520px){.four{grid-template-columns:1fr}}
+.col{border-top:1.5px solid var(--brass);padding-top:20px;min-width:0}
+.col .n{font-family:var(--serif);font-weight:600;font-size:clamp(23px,2.5vw,29px);color:var(--brass);line-height:1;letter-spacing:-.02em}
+.col .t{font-weight:600;font-size:15px;margin-top:14px;color:var(--ink)}
+.col p{font-size:13.5px;color:var(--ink-soft);margin:9px 0 0;line-height:1.62}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:clamp(34px,4vw,46px)}
+.chip{font-family:var(--mono);font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--ink-soft);
+      border:1px solid var(--rule);border-radius:999px;padding:9px 17px}
+
+/* team */
+.team{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:clamp(36px,6vw,76px);align-items:start}
+@media(max-width:860px){.team{grid-template-columns:1fr;gap:34px}}
+.person{display:flex;gap:20px;align-items:center}
+.avatar{width:58px;height:58px;border-radius:50%;border:1px solid var(--brass);display:grid;place-items:center;
+        font-family:var(--serif);font-size:16px;letter-spacing:.1em;color:var(--brass);flex:none}
+.person .nm{font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.1}
+.person .ro{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);margin-top:7px}
+.bio{margin-top:26px;display:grid;gap:0}
+.bio p{font-size:14px;color:var(--ink-soft);margin:0;padding:15px 0;border-top:1px solid var(--rule);line-height:1.6}
+.bio p:first-child{border-top:0;padding-top:0}
+
+/* contact */
+.contact{text-align:center}
+.contact h2{margin-left:auto;margin-right:auto;max-width:19ch}
+.mailbox{margin-top:30px;display:inline-flex;flex-direction:column;align-items:center;gap:14px}
+.mailaddr{font-family:var(--serif);font-size:clamp(18px,2.4vw,25px);color:var(--ink);
+          border-bottom:1.5px solid var(--brass);padding-bottom:7px;user-select:all;word-break:break-all}
+.copy{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);
+      background:none;border:1px solid var(--rule);border-radius:999px;padding:9px 18px;cursor:pointer;
+      transition:border-color .2s,color .2s}
+.copy:hover,.copy:focus-visible{border-color:var(--brass);color:var(--brass)}
+.proonly{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-faint);margin-top:34px}
+
+.mailaddr{text-decoration:none}
+.mailaddr:hover,.mailaddr:focus-visible{color:var(--brass)}
+.pmail{display:inline-block;margin-top:22px;font-size:14px;color:var(--ink);text-decoration:none;
+       border-bottom:1px solid var(--brass);padding-bottom:3px}
+.pmail:hover,.pmail:focus-visible{color:var(--brass)}
+.page{min-height:60vh}
+.navlinks a[aria-current="page"]{color:var(--brass-lt);border-color:var(--brass-lt)}
+
+
+/* charts */
+.sbar{height:4px;background:var(--rule);margin-top:16px;max-width:240px}
+.band.navy .sbar{background:rgba(255,255,255,.14)}
+.sbar span{display:block;height:100%;width:var(--w);background:var(--ink-faint)}
+.band.navy .sbar span{background:rgba(255,255,255,.55)}
+.sbar.hot span{background:var(--brass)}
+.duo{margin-top:16px;max-width:260px;display:grid;gap:7px}
+.drow{display:grid;grid-template-columns:22px 1fr 44px;align-items:center;gap:8px;
+      font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--onviolet-2)}
+.dt{height:6px;background:rgba(255,255,255,.12)}
+.df{display:block;height:100%;width:var(--w)}
+.df.uk{background:var(--brass)}.df.us{background:rgba(255,255,255,.5)}
+.dv{text-align:right}
+.split{display:flex;gap:2px;margin-top:12px;height:16px;max-width:240px}
+.split span{width:var(--w);background:var(--onviolet-3);color:#fff;font-family:var(--mono);font-size:9.5px;
+            display:flex;align-items:center;justify-content:center;overflow:hidden}
+.split span.lon{background:var(--brass)}
+.anim .sbar span,.anim .df,.anim .split span{width:0;transition:width 1.3s cubic-bezier(.22,1,.36,1)}
+.anim .in .sbar span,.anim .in .df,.anim .in .split span{width:var(--w)}
+.anim .in .duo .drow:nth-child(2) .df{transition-delay:.15s}
+.anim .in .split span:nth-child(2){transition-delay:.12s}.anim .in .split span:nth-child(3){transition-delay:.24s}
+
+.unis{display:flex;align-items:center;gap:14px;margin-top:22px}
+.udots{display:flex;gap:8px}
+.u{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink-faint);box-sizing:border-box}
+.u.on{background:var(--brass);border-color:var(--brass)}
+.ucap{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--ink-soft)}
+.range{margin-top:12px;max-width:240px}
+.rtrack{height:6px;background:var(--rule);position:relative}
+.rfill{position:absolute;left:25%;right:0;top:0;bottom:0;background:var(--brass);transform-origin:left}
+.rlab{position:relative;height:16px;margin-top:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;color:var(--ink-faint)}
+.rlab span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.rlab span:last-child{transform:translateX(-100%)}
+.tl{margin-top:22px}
+.tlkey{display:flex;gap:18px;font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-faint)}
+.tlkey .k::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.k.oxf::before,.ev.oxf .dot{background:var(--navy-deep)}
+.k.cam::before,.ev.cam .dot{background:var(--onviolet-3)}
+.k.lon::before,.ev.lon .dot{background:var(--brass)}
+.tlline{list-style:none;margin:0;padding:0;position:relative;height:120px;border:0}
+.tlline::before{content:"";position:absolute;left:0;right:0;top:60px;height:1px;background:var(--rule)}
+.ev{position:absolute;left:var(--x);top:0;height:120px;width:0}
+.ev .dot{position:absolute;top:54px;left:-6px;width:12px;height:12px;border-radius:50%}
+.ev .yr,.ev .nm{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap}
+.ev .yr{font-family:var(--mono);font-size:10px;color:var(--ink-faint);top:76px}
+.ev .nm{font-size:13px;font-weight:500;color:var(--ink);top:92px}
+.ev.up .yr{top:30px}.ev.up .nm{top:12px}
+@media(max-width:720px){
+  .tlline{height:auto;padding-left:22px}
+  .tlline::before{left:5px;right:auto;top:6px;bottom:6px;width:1px;height:auto}
+  .ev,.ev.up{position:relative;left:0;height:auto;width:auto;display:flex;gap:12px;align-items:baseline;padding:7px 0}
+  .ev .dot{top:11px;left:-22px}
+  .ev .yr,.ev .nm,.ev.up .yr,.ev.up .nm{position:static;transform:none}
+}
+.anim .u.on{background:transparent;border-color:var(--ink-faint);transition:background .3s,border-color .3s}
+.anim .in .u.on{background:var(--brass);border-color:var(--brass);transition-delay:calc(var(--i)*.15s)}
+.anim .rfill{transform:scaleX(0);transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.anim .in .rfill{transform:scaleX(1)}
+.anim .ev{opacity:0;transition:opacity .5s ease}
+.anim .in .ev{opacity:1;transition-delay:calc(var(--i)*.18s)}
+
+/* interactive charts */
+.chart{margin:clamp(30px,4vw,44px) 0 0;max-width:720px}
+.tip{position:fixed;z-index:50;pointer-events:none;background:#16131F;color:#fff;font:500 12.5px/1.4 var(--sans);
+     padding:7px 10px;border-radius:4px;opacity:0;transform:translate(-50%,calc(-100% - 10px));transition:opacity .15s;white-space:nowrap;max-width:90vw}
+.tip.on{opacity:1}
+.hrows{display:grid;gap:10px}
+.hrow{all:unset;display:grid;grid-template-columns:72px 1fr 34px;align-items:center;gap:12px;cursor:pointer;padding:3px 0}
+.hrow:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.hl{font-size:13.5px;color:var(--ink)}
+.ht{height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(33.33% - 1px),var(--rule) calc(33.33% - 1px) 33.33%);position:relative}
+.hf{display:block;height:100%;width:var(--v);background:var(--onviolet-3);transition:filter .2s}
+.hf.hot{background:var(--brass)}
+.hrow:hover .hf,.hrow:focus-visible .hf,.hrow.act .hf{filter:brightness(.85)}
+.hrows:hover .hrow:not(:hover) .hf{opacity:.45}
+.hv{font-family:var(--serif);font-weight:600;font-size:16px;text-align:right}
+.haxis{position:relative;height:16px;margin:8px 34px 0 84px;font-family:var(--mono);font-size:10px;color:var(--ink-faint)}
+.haxis span{position:absolute;transform:translateX(-50%)}
+.clegend{display:flex;gap:10px;margin-bottom:16px}
+.lg{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:#fff;background:transparent;border:1px solid var(--rule-dk);
+    border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.lg::before{content:"";width:10px;height:10px;border-radius:2px}
+.lg.uk::before{background:var(--brass)}.lg.us::before{background:rgba(255,255,255,.6)}
+.lg[aria-pressed="false"]{opacity:.45}.lg[aria-pressed="false"]::before{background:transparent;border:1px solid #fff}
+.cplot{position:relative;height:240px;margin-left:42px}
+.cplot{background:repeating-linear-gradient(to top,var(--rule-dk) 0 1px,transparent 1px 25%) bottom/100% calc(100% + 1px) no-repeat}
+.cgrid span{position:absolute;left:-42px;width:34px;text-align:right;transform:translateY(50%);font-family:var(--mono);font-size:10px;color:var(--onviolet-2)}
+.cgroups{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:flex-end}
+.cgroup{display:flex;flex-direction:column;align-items:center;height:100%;width:40%}
+.cbars{flex:1;display:flex;align-items:flex-end;gap:10px;width:100%;justify-content:center}
+.cb{all:unset;width:min(64px,40%);height:var(--h);position:relative;cursor:pointer;transition:height 1.1s cubic-bezier(.22,1,.36,1),opacity .2s}
+.cb.uk{background:var(--brass)}.cb.us{background:rgba(255,255,255,.6)}
+.cb span{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;color:#fff;white-space:nowrap}
+.cb:hover,.cb:focus-visible{filter:brightness(1.15)}.cb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cb.off{height:0!important;opacity:0}
+.cx{position:absolute;bottom:-26px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--onviolet-2)}
+.cgroup{position:relative}
+#ch-returns{margin-bottom:30px}
+.donut{display:flex;align-items:center;gap:16px;margin-top:12px}
+.donut svg{width:112px;height:112px;flex:none;overflow:visible}
+.seg{fill:none;stroke-width:16;cursor:pointer;transition:stroke-width .2s,opacity .2s;outline:none}
+.seg.cam{stroke:var(--onviolet-3)}.seg.oxf{stroke:var(--navy-deep)}.seg.lon{stroke:var(--brass)}
+.seg:hover,.seg:focus-visible,.seg.act{stroke-width:21}
+.donut svg:hover .seg:not(:hover){opacity:.5}
+.dc-n,.dc-l{pointer-events:none}
+.dc-n{font-family:var(--serif);font-weight:600;font-size:22px;fill:var(--ink)}
+.dc-l{font-family:var(--mono);font-size:7.5px;letter-spacing:.12em;fill:var(--ink-faint);text-transform:uppercase}
+.dkey{display:grid;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.dkey .k::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.ev{cursor:pointer;outline:none}
+.ev:hover .dot,.ev:focus-visible .dot{transform:scale(1.4)}
+.ev .dot{transition:transform .2s}
+.anim .hf{width:0;transition:width 1.2s cubic-bezier(.22,1,.36,1),filter .2s,opacity .2s}
+.anim .in .hf{width:var(--v)}
+.anim .hrow:nth-child(2) .hf{transition-delay:.1s}.anim .hrow:nth-child(3) .hf{transition-delay:.2s}
+.anim .cb{height:0}
+.anim .in .cb{height:var(--h)}
+.anim .seg{opacity:0;transition:opacity .6s,stroke-width .2s}
+.anim .in .seg{opacity:1}
+
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fb{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);background:transparent;
+    border:1px solid var(--rule);border-radius:999px;padding:9px 16px;cursor:pointer;min-height:36px}
+.fb[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fb:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.ev.dim{opacity:.18!important}
+tbody tr.hide{display:none}
+.scen{max-width:760px;border:1px solid var(--rule-dk);padding:clamp(18px,3vw,28px)}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.st{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--onviolet-2);background:transparent;
+    border:1px solid var(--rule-dk);border-radius:999px;padding:9px 16px;cursor:pointer;min-height:36px}
+.st[aria-selected="true"]{background:#fff;color:var(--navy-deep);border-color:#fff}
+.sctl{display:grid;gap:14px;margin-bottom:22px}
+.sl{display:grid;grid-template-columns:70px 1fr 90px;align-items:center;gap:14px;font-size:13.5px;color:var(--onviolet)}
+.sl output{font-family:var(--serif);font-weight:600;font-size:17px;color:#fff;text-align:right;white-space:nowrap}
+.sl input{width:100%;accent-color:#C8102E;height:28px}
+.per{display:flex;gap:6px;flex-wrap:wrap}
+.pb{font-size:12.5px;color:var(--onviolet);background:transparent;border:1px solid var(--rule-dk);border-radius:4px;padding:8px 12px;cursor:pointer;min-height:36px}
+.pb[aria-pressed="true"]{border-color:#fff;color:#fff;background:rgba(255,255,255,.1)}
+.st:focus-visible,.pb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.srow{display:grid;grid-template-columns:28px 1fr 84px;align-items:center;gap:12px;margin-bottom:10px}
+.sk{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--onviolet-2)}
+.strk{height:26px;background:rgba(255,255,255,.08)}
+.sfill{display:block;height:100%;width:0;transition:width .6s cubic-bezier(.22,1,.36,1)}
+.sfill.uk{background:var(--brass)}.sfill.us{background:rgba(255,255,255,.6)}.sfill.inv{background:rgba(255,255,255,.22)}
+.sval{font-family:var(--serif);font-weight:600;font-size:16px;color:#fff;text-align:right;white-space:nowrap}
+.sres{margin:14px 0 0;font-size:15px;color:#fff;line-height:1.5}
+.sres b{color:#fff;font-weight:600;border-bottom:2px solid var(--brass)}
+.snote{margin:14px 0 0;font-size:12px;color:var(--onviolet-2)}
+.scen .fig{position:relative;height:220px}
+.scen .fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+/* redesign: fuller sections */
+.split2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,80px);align-items:center}
+.split2.top{align-items:start}
+@media(max-width:900px){.split2{grid-template-columns:minmax(0,1fr)}}
+.split2 h2{max-width:16ch}
+.split2 .chart{margin-top:0;max-width:none}
+.waffle{background:var(--cream);border:1px solid var(--rule);padding:clamp(18px,2.5vw,28px)}
+.wkey{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.wk{display:flex;align-items:baseline;gap:8px;background:transparent;border:1px solid var(--rule);border-radius:6px;padding:8px 12px;cursor:pointer;
+    font-size:13px;color:var(--ink-soft);min-height:40px}
+.wk b{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--ink)}
+.wk::before{content:"";width:10px;height:10px;border-radius:50%;align-self:center}
+.wk.lon::before,.ud.lon{background:var(--brass)}.wk.ger::before,.ud.ger{background:var(--navy-deep)}.wk.fra::before,.ud.fra{background:var(--onviolet-3)}
+.wk[aria-pressed="true"]{border-color:var(--ink);background:#fff}
+.wk:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.wgrid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:clamp(4px,.7vw,8px)}
+.ud{aspect-ratio:1;border-radius:50%;cursor:pointer;transition:transform .2s,opacity .25s}
+.ud:hover{transform:scale(1.35)}
+.wgrid.focus .ud:not(.hl){opacity:.15}
+.waffle figcaption{margin-top:14px;font-size:12px;color:var(--ink-faint)}
+.anim .ud{opacity:0;transform:scale(.3)}
+.anim .in .ud{opacity:1;transform:none;transition:opacity .3s calc(var(--i)*8ms),transform .3s calc(var(--i)*8ms)}
+.anim .in .wgrid.focus .ud:not(.hl){opacity:.15;transition-delay:0s}
+#corridor .stats{margin-top:clamp(44px,5vw,64px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--cream);border:1px solid var(--rule);padding:20px 22px;cursor:default;transition:transform .2s,box-shadow .2s,border-color .2s,opacity .25s;outline:none}
+.card:hover,.card:focus-visible,.card.hl{transform:translateY(-3px);box-shadow:0 10px 26px rgba(60,49,115,.12);border-color:var(--ink-faint)}
+.card.hide{display:none}
+.card .cy{font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+.card h4{font-family:var(--serif);font-weight:600;font-size:21px;margin:6px 0 4px;color:var(--ink)}
+.card .cm{font-size:12.5px;color:var(--ink-soft);display:flex;align-items:center;gap:7px}
+.cdot{width:9px;height:9px;border-radius:50%;flex:none}
+.cdot.oxf{background:var(--navy-deep)}.cdot.cam{background:var(--onviolet-3)}.cdot.lon{background:var(--brass)}
+.card p{margin:12px 0 0;font-size:14px;color:var(--ink);line-height:1.5}
+.tl .ev.hl .dot{transform:scale(1.6)}
+.filt+.filt{margin-top:8px}
+.tl{margin-top:26px}
+#gap .stats{margin-top:clamp(48px,6vw,72px)}
+#gap .pull{max-width:20ch}
+.scen{background:rgba(255,255,255,.04)}
+.band.navy-deep h2{color:#fff}
+.inv{align-items:center}
+.invcard{border:1px solid var(--rule-dk);padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;align-items:flex-start;gap:4px;position:relative}
+.invlogo{width:44px;height:44px;margin-bottom:14px}
+.invcard .mailbox{margin-top:0;align-items:flex-start}
+.invcard .mailaddr{color:#fff;font-size:clamp(18px,2.2vw,24px)}
+.invcard .mailaddr:hover{color:#fff;border-color:#fff}
+.invcard .copy{color:var(--onviolet-2);border-color:var(--rule-dk)}
+.invcard .copy:hover{color:#fff;border-color:#fff}
+.invcard .proonly{margin-top:22px;color:var(--onviolet-2)}
+
+/* footer */
+.footmark{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footmark .fm{display:inline-flex;align-items:center;gap:12px;font-family:'Marcellus SC',var(--serif);font-size:14px;letter-spacing:.32em;text-transform:uppercase;color:var(--cream)}
+.logo{width:26px;height:26px;flex:none;display:block}
+.footmark .fn{font-family:var(--serif);font-style:italic;font-size:14px;color:#C8102E}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+</style>
+
+<header id="topbar">
+  <nav class="navin">
+    <a class="mark" href="#top" aria-label="Percol Capital, home"><svg class="logo" aria-hidden="true" viewBox="-6 -6 40 40"><path d="M0 0H27V27" fill="none" stroke="#A79FCC" stroke-width="2.2"/><circle cx="0" cy="0" r="3.8" fill="#FFFFFF"/><circle cx="27" cy="0" r="3.8" fill="#FFFFFF"/><circle cx="27" cy="27" r="4.8" fill="#C8102E"/></svg><span>Percol Capital</span></a>
+    <div class="navlinks">
+      <a href="#approach">How we invest</a>
+      <a href="#corridor">The corridor</a>
+      <a href="#gap">The returns</a>
+      <a href="#investors">Investors</a>
+    </div>
+  </nav>
+</header>
+
+<main id="home">
+<section class="band navy" id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="eyebrow"><span>The Golden Triangle Fund I</span></div>
+        <h1>We write the <em>first</em> cheque for Britain’s most ambitious deep tech founders.</h1>
+        <p class="sub">Seed to Series A. Oxford, Cambridge and London. Nothing else.</p>
+      </div>
+      <svg class="tri" viewBox="0 0 340 280" role="img" aria-label="The Percol Capital logo as a map linking Oxford, Cambridge and London">
+        <path class="edge" d="M60 78H272V222" pathLength="1"/>
+        <circle class="node n1" cx="60" cy="78" r="10"/>
+        <circle class="node n2" cx="272" cy="78" r="10"/>
+        <circle class="ring" cx="272" cy="222" r="20"/>
+        <circle class="node city-red n3" cx="272" cy="222" r="13"/>
+        <text x="60" y="50" text-anchor="middle">Oxford</text>
+        <text x="272" y="50" text-anchor="middle">Cambridge</text>
+        <text x="240" y="226" text-anchor="end">London</text>
+      </svg>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><div class="k">Target size</div><div class="v">US$50m</div></div>
+      <div class="fact"><div class="k">Stage</div><div class="v">Seed to Series A</div></div>
+      <div class="fact"><div class="k">Sectors</div><div class="v">Six, all deep tech</div></div>
+      <div class="fact"><div class="k">Initial cheque</div><div class="v">US$250k to US$1m</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="approach">
+  <div class="wrap">
+    <div class="eyebrow"><span class="num">01</span><span>How we invest</span></div>
+    <h2>We see companies early and write the first cheque.</h2>
+    <p class="lede">Two of these are already done. The other two are how the fund is built.</p>
+
+    <div class="four">
+      <div class="col">
+        <div class="n">43,720</div>
+        <div class="t">We map the corridor</div>
+        <p>Our first pass of the Companies House register already places 43,720 active technology companies in corridor postcodes. It covers one of seven parts of the register; the rest is in progress.</p>
+      </div>
+      <div class="col">
+        <div class="n">25</div>
+        <div class="donut" id="ch-rounds">
+          <svg viewBox="0 0 120 120" aria-label="Donut chart: Cambridge 10, Oxford 8, London 7 rounds">
+            <g transform="rotate(-90 60 60)"><circle class="seg cam" r="40" cx="60" cy="60" stroke-dasharray="99.03 251.33" stroke-dashoffset="0.00" tabindex="0" role="button" data-name="Cambridge" data-v="10" aria-label="Cambridge: 10 rounds"></circle><circle class="seg oxf" r="40" cx="60" cy="60" stroke-dasharray="78.92 251.33" stroke-dashoffset="-100.53" tabindex="0" role="button" data-name="Oxford" data-v="8" aria-label="Oxford: 8 rounds"></circle><circle class="seg lon" r="40" cx="60" cy="60" stroke-dasharray="68.87 251.33" stroke-dashoffset="-180.96" tabindex="0" role="button" data-name="London" data-v="7" aria-label="London: 7 rounds"></circle></g>
+            <text class="dc-n" x="60" y="60" text-anchor="middle">25</text>
+            <text class="dc-l" x="60" y="76" text-anchor="middle">rounds</text>
+          </svg>
+          <div class="dkey"><span class="k cam">Cambridge</span><span class="k oxf">Oxford</span><span class="k lon">London</span></div>
+        </div>
+        <div class="t">We track the rounds</div>
+        <p>We logged 25 early-stage deep tech financings across the three cities in the past twelve months. Cambridge 10, Oxford 8, London 7.</p>
+      </div>
+      <div class="col">
+        <div class="n">US$250k&ndash;1m</div><div class="range" aria-hidden="true"><div class="rtrack"><span class="rfill"></span></div><div class="rlab"><span style="left:25%">US$250k</span><span style="left:100%">US$1m</span></div></div>
+        <div class="t">We lead with a first cheque</div>
+        <p>Initial cheques of US$250,000 to US$1 million, in six deep tech sectors. Reserves stay behind the companies that perform.</p>
+      </div>
+      <div class="col">
+        <div class="n">Gulf</div>
+        <div class="t">We open the Gulf to founders</div>
+        <p>We introduce portfolio companies to Gulf customers, partners and later-stage investors, when the company asks.</p>
+      </div>
+    </div>
+
+    <div class="chips">
+      <span class="chip">Artificial intelligence</span>
+      <span class="chip">Semiconductors</span>
+      <span class="chip">Quantum</span>
+      <span class="chip">Life sciences</span>
+      <span class="chip">Advanced engineering</span>
+    </div>
+  </div>
+</section>
+
+<section class="band cream2" id="corridor">
+  <div class="wrap">
+    <div class="split2">
+      <div>
+        <div class="eyebrow"><span class="num">02</span><span>The corridor</span></div>
+        <h2>Three cities with more unicorns than any other country in Europe.</h2>
+        <p class="lede">Oxford ranks first in Europe for spinout value creation, and five of the UK's top seven universities for spinout value sit in these three cities.</p>
+        <div class="unis" role="img" aria-label="Five of the UK's top seven universities"><div class="udots"><span class="u on" style="--i:0"></span><span class="u on" style="--i:1"></span><span class="u on" style="--i:2"></span><span class="u on" style="--i:3"></span><span class="u on" style="--i:4"></span><span class="u" style="--i:5"></span><span class="u" style="--i:6"></span></div><span class="ucap">5 of 7</span></div>
+      </div>
+      <figure class="chart waffle" id="ch-waffle" aria-label="Unit chart: one dot per unicorn. London 60, Germany 32, France 29">
+        <div class="wkey" role="group" aria-label="Highlight">
+          <button type="button" class="wk lon" data-g="lon" aria-pressed="false"><b>60</b>London</button>
+          <button type="button" class="wk ger" data-g="ger" aria-pressed="false"><b>32</b>Germany</button>
+          <button type="button" class="wk fra" data-g="fra" aria-pressed="false"><b>29</b>France</button>
+        </div>
+        <div class="wgrid"><span class="ud lon" style="--i:0" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:1" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:2" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:3" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:4" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:5" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:6" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:7" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:8" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:9" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:10" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:11" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:12" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:13" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:14" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:15" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:16" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:17" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:18" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:19" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:20" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:21" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:22" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:23" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:24" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:25" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:26" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:27" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:28" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:29" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:30" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:31" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:32" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:33" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:34" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:35" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:36" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:37" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:38" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:39" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:40" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:41" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:42" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:43" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:44" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:45" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:46" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:47" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:48" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:49" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:50" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:51" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:52" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:53" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:54" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:55" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:56" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:57" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:58" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud lon" style="--i:59" data-g="lon" data-tip="London: 60 unicorns"></span><span class="ud ger" style="--i:60" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:61" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:62" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:63" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:64" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:65" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:66" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:67" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:68" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:69" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:70" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:71" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:72" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:73" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:74" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:75" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:76" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:77" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:78" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:79" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:80" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:81" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:82" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:83" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:84" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:85" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:86" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:87" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:88" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:89" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:90" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud ger" style="--i:91" data-g="ger" data-tip="Germany: 32 unicorns"></span><span class="ud fra" style="--i:92" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:93" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:94" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:95" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:96" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:97" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:98" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:99" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:100" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:101" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:102" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:103" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:104" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:105" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:106" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:107" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:108" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:109" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:110" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:111" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:112" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:113" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:114" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:115" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:116" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:117" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:118" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:119" data-g="fra" data-tip="France: 29 unicorns"></span><span class="ud fra" style="--i:120" data-g="fra" data-tip="France: 29 unicorns"></span></div>
+        <figcaption>One dot per unicorn</figcaption>
+      </figure>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="big">60</div><div class="cap">Unicorns headquartered in London alone</div></div>
+      <div class="stat"><div class="big">32</div><div class="cap">Unicorns in the whole of Germany</div></div>
+      <div class="stat"><div class="big">29</div><div class="cap">Unicorns in the whole of France</div></div>
+
+    
+    </div>
+
+    <div class="tablehead">
+      <h3>The corridor has built global companies before.</h3>
+      <span class="note">Corridor outcomes, for context. None is a Percol investment.</span>
+    </div>
+    <div class="filt" role="group" aria-label="Filter by city">
+      <button type="button" class="fb" data-k="city" data-v="all" aria-pressed="true">All cities</button>
+      <button type="button" class="fb" data-k="city" data-v="oxf" aria-pressed="false">Oxford</button>
+      <button type="button" class="fb" data-k="city" data-v="cam" aria-pressed="false">Cambridge</button>
+      <button type="button" class="fb" data-k="city" data-v="lon" aria-pressed="false">London</button>
+    </div>
+    <div class="filt" role="group" aria-label="Filter by sector">
+      <button type="button" class="fb" data-k="sector" data-v="all" aria-pressed="true">All sectors</button>
+      <button type="button" class="fb" data-k="sector" data-v="ai" aria-pressed="false">Artificial intelligence</button>
+      <button type="button" class="fb" data-k="sector" data-v="semi" aria-pressed="false">Semiconductors</button>
+      <button type="button" class="fb" data-k="sector" data-v="life" aria-pressed="false">Life sciences</button>
+      <button type="button" class="fb" data-k="sector" data-v="quant" aria-pressed="false">Quantum</button>
+    </div>
+    <div class="tl" aria-label="Timeline of the corridor outcomes listed below">
+      <div class="tlkey" aria-hidden="true"><span class="k oxf">Oxford</span><span class="k cam">Cambridge</span><span class="k lon">London</span></div>
+      <ol class="tlline"><li data-co="DeepMind" data-sector="ai" tabindex="0" data-tip="DeepMind: London · Acquired by Google" class="ev lon" style="--x:7.7%;--i:0"><span class="dot"></span><span class="yr">2014</span><span class="nm">DeepMind</span></li><li data-co="Arm" data-sector="semi" tabindex="0" data-tip="Arm: Cambridge · Acquired by SoftBank, c.£24.0bn" class="ev cam up" style="--x:23.1%;--i:1"><span class="dot"></span><span class="yr">2016</span><span class="nm">Arm</span></li><li data-co="Oxford Nanopore" data-sector="life" tabindex="0" data-tip="Oxford Nanopore: Oxford · Listed on the London Stock Exchange" class="ev oxf" style="--x:61.5%;--i:2"><span class="dot"></span><span class="yr">2021</span><span class="nm">Oxford Nanopore</span></li><li data-co="Abcam" data-sector="life" tabindex="0" data-tip="Abcam: Cambridge · Acquired by Danaher, US$5.7bn" class="ev cam up" style="--x:76.9%;--i:3"><span class="dot"></span><span class="yr">2023</span><span class="nm">Abcam</span></li><li data-co="Darktrace" data-sector="ai" tabindex="0" data-tip="Darktrace: Cambridge · Acquired by Thoma Bravo, c.US$5.3bn" class="ev cam" style="--x:84.6%;--i:4"><span class="dot"></span><span class="yr">2024</span><span class="nm">Darktrace</span></li><li data-co="Oxford Ionics" data-sector="quant" tabindex="0" data-tip="Oxford Ionics: Oxford · Acquired by IonQ, US$1.075bn" class="ev oxf up" style="--x:92.3%;--i:5"><span class="dot"></span><span class="yr">2025</span><span class="nm">Oxford Ionics</span></li></ol>
+    </div>
+    <div class="cards">
+      <article class="card" data-city="cam" data-sector="semi" data-co="Arm" tabindex="0"><div class="cy">2016</div><h4>Arm</h4><div class="cm"><span class="cdot cam"></span>Cambridge · Semiconductors</div><p>Acquired by SoftBank, c.£24.0bn</p></article>
+      <article class="card" data-city="lon" data-sector="ai" data-co="DeepMind" tabindex="0"><div class="cy">2014</div><h4>DeepMind</h4><div class="cm"><span class="cdot lon"></span>London · Artificial intelligence</div><p>Acquired by Google</p></article>
+      <article class="card" data-city="cam" data-sector="life" data-co="Abcam" tabindex="0"><div class="cy">2023</div><h4>Abcam</h4><div class="cm"><span class="cdot cam"></span>Cambridge · Life sciences</div><p>Acquired by Danaher, US$5.7bn</p></article>
+      <article class="card" data-city="cam" data-sector="ai" data-co="Darktrace" tabindex="0"><div class="cy">2024</div><h4>Darktrace</h4><div class="cm"><span class="cdot cam"></span>Cambridge · Artificial intelligence</div><p>Acquired by Thoma Bravo, c.US$5.3bn</p></article>
+      <article class="card" data-city="oxf" data-sector="life" data-co="Oxford Nanopore" tabindex="0"><div class="cy">2021</div><h4>Oxford Nanopore</h4><div class="cm"><span class="cdot oxf"></span>Oxford · Life sciences</div><p>Listed on the London Stock Exchange</p></article>
+      <article class="card" data-city="oxf" data-sector="quant" data-co="Oxford Ionics" tabindex="0"><div class="cy">2025</div><h4>Oxford Ionics</h4><div class="cm"><span class="cdot oxf"></span>Oxford · Quantum</div><p>Acquired by IonQ, US$1.075bn</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band navy" id="gap">
+  <div class="wrap">
+    <div class="split2 top">
+      <div>
+        <div class="eyebrow"><span class="num">03</span><span>The returns</span></div>
+        <h2>British venture has out-returned American venture in its oldest vintages.</h2>
+        <p class="lede">Across 271 UK funds, the 2002 to 2007 vintages returned 1.84 times invested capital against 1.62 times in the United States. Over the longer window to 2020 the two sit close, at 1.84 against 1.95.</p>
+        <p class="pull">The returns are here. The first cheque is not.</p>
+      </div>
+      <figure class="chart scen" id="ch-scen" aria-label="Scenario analysis using the fund returns above">
+      <div class="stabs" role="tablist">
+        <button type="button" role="tab" class="st" aria-selected="true" data-tab="mult">UK against US</button>
+        <button type="button" role="tab" class="st" aria-selected="false" data-tab="irr">Compounding at 10.3%</button>
+      </div>
+      <div class="sctl">
+        <label class="sl"><span>Invested</span><input type="range" id="sc-amt" min="1" max="50" step="1" value="10"><output id="sc-amt-o">US$10m</output></label>
+        <div class="per" data-show="mult" role="group" aria-label="Fund vintages">
+          <button type="button" class="pb" aria-pressed="true" data-p="0">2002 to 2007 vintages</button>
+          <button type="button" class="pb" aria-pressed="false" data-p="1">2020 to 2023 vintages</button>
+        </div>
+        <label class="sl" data-show="irr" hidden><span>Years</span><input type="range" id="sc-yrs" min="1" max="15" step="1" value="10"><output id="sc-yrs-o">10 years</output></label>
+      </div>
+      <div class="spane" data-show="mult">
+        <div class="srow"><span class="sk">UK</span><span class="strk"><span class="sfill uk" id="sc-uk"></span></span><span class="sval" id="sc-uk-v"></span></div>
+        <div class="srow"><span class="sk">US</span><span class="strk"><span class="sfill us" id="sc-us"></span></span><span class="sval" id="sc-us-v"></span></div>
+        <div class="srow"><span class="sk">In</span><span class="strk"><span class="sfill inv" id="sc-in"></span></span><span class="sval" id="sc-in-v"></span></div>
+        <p class="sres" id="sc-res" aria-live="polite"></p>
+      </div>
+      <div class="spane" data-show="irr" hidden>
+        <div class="fig"><svg id="sc-curve" aria-label="Growth curve at 10.3% a year"></svg></div>
+        <p class="sres" id="sc-res2" aria-live="polite"></p>
+      </div>
+      <p class="snote">Illustrative only, using the historical figures above.</p>
+    </figure>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="big">1.84&times;</div><div class="cap">UK venture funds, 2002 to 2007 vintages, against 1.62&times; in the United States</div></div>
+      <div class="stat"><div class="big">1.22&times;</div><div class="cap">UK venture funds, 2020 to 2023 vintages, against 1.14&times; in the United States</div></div>
+      <div class="stat"><div class="big">10.3%</div><div class="cap">Median net IRR, UK venture funds, 2002 to 2020 vintages</div></div>
+
+    
+    </div>
+  </div>
+</section>
+
+
+
+
+<section class="band navy-deep" id="investors">
+  <div class="wrap">
+    <div class="split2 inv">
+      <div>
+        <div class="eyebrow"><span class="num">04</span><span>Investors</span></div>
+        <h2>Fund materials for professional investors, on request.</h2>
+      </div>
+      <div class="invcard">
+        <svg class="invlogo" aria-hidden="true" viewBox="-6 -6 40 40"><path d="M0 0H27V27" fill="none" stroke="#A79FCC" stroke-width="2.2"/><circle cx="0" cy="0" r="3.8" fill="#fff"/><circle cx="27" cy="0" r="3.8" fill="#fff"/><circle cx="27" cy="27" r="4.8" fill="#C8102E"/></svg>
+        <div class="mailbox">
+      <a class="mailaddr" id="addr" href="mailto:m.ismael@percolcapital.vc">m.ismael@percolcapital.vc</a>
+      <button class="copy" id="copybtn" type="button">Copy address</button>
+    </div>
+        <div class="proonly">For professional investors only</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<footer class="band navy-deep">
+  <div class="wrap">
+    <div class="footmark">
+      <span class="fm"><svg class="logo" aria-hidden="true" viewBox="-6 -6 40 40"><path d="M0 0H27V27" fill="none" stroke="#A79FCC" stroke-width="2.2"/><circle cx="0" cy="0" r="3.8" fill="#FFFFFF"/><circle cx="27" cy="0" r="3.8" fill="#FFFFFF"/><circle cx="27" cy="27" r="4.8" fill="#C8102E"/></svg><span>Percol Capital</span></span>
+      <span class="fn">The Golden Triangle Fund I</span>
+    </div>
+
+      </div>
+</footer>
+
+<script>
+(function(){
+  var btn = document.getElementById('copybtn');
+  var addr = document.getElementById('addr');
+  if(!btn || !addr) return;
+  btn.addEventListener('click', function(){
+    var text = addr.textContent.trim();
+    var done = function(msg){
+      var old = btn.textContent;
+      btn.textContent = msg;
+      setTimeout(function(){ btn.textContent = old; }, 1800);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ done('Copied'); }, function(){ select(); });
+      } else { select(); }
+    } catch(e){ select(); }
+    function select(){
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(addr);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+        done('Selected');
+      } catch(e){ done('Select it'); }
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('anim');
+  var counters=[].slice.call(document.querySelectorAll('.stat .big, .col .n')).filter(function(el){
+    return /^[\d,]*\.?\d+[^\d]*$/.test(el.textContent.trim());
+  });
+  counters.forEach(function(el){
+    var t=el.textContent.trim(), m=t.match(/^([\d,]*\.?\d+)(.*)$/);
+    el.dataset.final=t; el.dataset.num=m[1].replace(/,/g,''); el.dataset.suf=m[2];
+    el.dataset.dec=(m[1].split('.')[1]||'').length; el.dataset.comma=m[1].indexOf(',')>-1?'1':'';
+    el.textContent=fmt(0,el);
+  });
+  function fmt(v,el){
+    var d=+el.dataset.dec, s=v.toFixed(d);
+    if(el.dataset.comma) s=Number(s).toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+    return s+el.dataset.suf;
+  }
+  function count(el){
+    var end=+el.dataset.num, t0=null, dur=1400;
+    function step(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/dur), e=1-Math.pow(1-p,3);
+      el.textContent = p<1 ? fmt(end*e,el) : el.dataset.final; if(p<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var box=en.target; box.classList.add('in');
+      [].slice.call(box.querySelectorAll('[data-final]')).forEach(count);
+      io.unobserve(box);
+    });
+  },{threshold:.35});
+  [].slice.call(document.querySelectorAll('.stats, .four, .unis, .tl, .chart, .waffle')).forEach(function(b){ io.observe(b); });
+})();
+</script>
+<script>
+(function(){
+  var tip=document.createElement('div'); tip.className='tip'; tip.setAttribute('role','status'); document.body.appendChild(tip);
+  var pinned=null;
+  function place(x,y){ tip.style.left=Math.max(80,Math.min(window.innerWidth-80,x))+'px'; tip.style.top=y+'px'; }
+  function showFor(el,x,y){ tip.textContent=el.getAttribute('data-tip'); if(x==null){var r=el.getBoundingClientRect(); x=r.left+r.width/2; y=r.top;} place(x,y); tip.classList.add('on'); }
+  function hide(){ tip.classList.remove('on'); }
+  [].slice.call(document.querySelectorAll('[data-tip]')).forEach(function(el){
+    el.addEventListener('mousemove',function(e){ showFor(el,e.clientX,e.clientY); });
+    el.addEventListener('mouseleave',function(){ if(pinned!==el) hide(); });
+    el.addEventListener('focus',function(){ showFor(el); });
+    el.addEventListener('blur',hide);
+    el.addEventListener('click',function(e){ pinned=el; showFor(el,e.clientX||null,e.clientY||null); e.stopPropagation(); });
+  });
+  document.addEventListener('click',function(){ pinned=null; hide(); });
+  window.addEventListener('scroll',function(){ if(!pinned) hide(); },{passive:true});
+  /* legend toggles */
+  [].slice.call(document.querySelectorAll('#ch-returns .lg')).forEach(function(b){
+    b.addEventListener('click',function(){
+      var on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',on?'true':'false');
+      [].slice.call(document.querySelectorAll('#ch-returns .cb.'+b.getAttribute('data-series'))).forEach(function(c){ c.classList.toggle('off',!on); });
+    });
+  });
+  /* donut */
+  var d=document.getElementById('ch-rounds');
+  if(d){
+    var n=d.querySelector('.dc-n'), l=d.querySelector('.dc-l');
+    function set(seg){ [].slice.call(d.querySelectorAll('.seg')).forEach(function(s){s.classList.toggle('act',s===seg);});
+      if(seg){ n.textContent=seg.getAttribute('data-v'); l.textContent=seg.getAttribute('data-name'); } else { n.textContent='25'; l.textContent='rounds'; } }
+    [].slice.call(d.querySelectorAll('.seg')).forEach(function(seg){
+      seg.addEventListener('mouseenter',function(){set(seg);}); seg.addEventListener('focus',function(){set(seg);});
+      seg.addEventListener('click',function(e){set(seg); e.stopPropagation();});
+      seg.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();set(seg);} });
+    });
+    d.querySelector('svg').addEventListener('mouseleave',function(){set(null);});
+  }
+})();
+</script>
+<script>
+{
+  /* corridor filters + linked highlight */
+  const f={city:'all',sector:'all'};
+  const fbs=[...document.querySelectorAll('.filt .fb')];
+  const evs=[...document.querySelectorAll('.tl .ev')], cards=[...document.querySelectorAll('.cards .card')];
+  const city=el=>['oxf','cam','lon'].find(c=>el.classList.contains(c)||el.dataset.city===c);
+  function applyF(){
+    const ok=el=>(f.city==='all'||city(el)===f.city)&&(f.sector==='all'||el.dataset.sector===f.sector);
+    evs.forEach(e=>e.classList.toggle('dim',!ok(e)));
+    cards.forEach(c=>c.classList.toggle('hide',!ok(c)));
+  }
+  fbs.forEach(b=>b.addEventListener('click',()=>{
+    f[b.dataset.k]=b.dataset.v;
+    fbs.filter(x=>x.dataset.k===b.dataset.k).forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    applyF();
+  }));
+  const link=(co,on)=>{evs.forEach(e=>e.classList.toggle('hl',on&&e.dataset.co===co));cards.forEach(c=>c.classList.toggle('hl',on&&c.dataset.co===co));};
+  [...evs,...cards].forEach(el=>{
+    el.addEventListener('mouseenter',()=>link(el.dataset.co,true)); el.addEventListener('mouseleave',()=>link(el.dataset.co,false));
+    el.addEventListener('focus',()=>link(el.dataset.co,true)); el.addEventListener('blur',()=>link(el.dataset.co,false));
+  });
+
+  /* unicorn unit chart */
+  const wg=document.querySelector('.wgrid'), wks=[...document.querySelectorAll('.wk')];
+  if(wg){
+    let pinned=null;
+    const hi=g=>{ wg.classList.toggle('focus',!!g); wg.querySelectorAll('.ud').forEach(d=>d.classList.toggle('hl',d.dataset.g===g));
+                  wks.forEach(k=>k.setAttribute('aria-pressed',k.dataset.g===g?'true':'false')); };
+    wks.forEach(k=>{
+      k.addEventListener('mouseenter',()=>hi(k.dataset.g)); k.addEventListener('mouseleave',()=>hi(pinned));
+      k.addEventListener('click',()=>{pinned=pinned===k.dataset.g?null:k.dataset.g; hi(pinned);});
+      k.addEventListener('focus',()=>hi(k.dataset.g)); k.addEventListener('blur',()=>hi(pinned));
+    });
+    wg.addEventListener('mouseover',e=>{const d=e.target.closest('.ud'); if(d) hi(d.dataset.g);});
+    wg.addEventListener('mouseleave',()=>hi(pinned));
+  }
+
+  /* returns scenario */
+  const sc=document.getElementById('ch-scen');
+  if(sc){
+    const M=[{uk:1.84,us:1.62,label:'2002 to 2007'},{uk:1.22,us:1.14,label:'2020 to 2023'}], IRR=0.103;
+    let p=0, tab='mult';
+    const amt=sc.querySelector('#sc-amt'), yrs=sc.querySelector('#sc-yrs');
+    const fm=v=>'US$'+(v>=100?String(Math.round(v)):v>=10?v.toFixed(1):v.toFixed(2)).replace(/\.0+$|(\.\d*?)0+$/,'$1')+'m';
+    const $=id=>sc.querySelector('#'+id);
+    function drawCurve(){
+      const svg=$('sc-curve'), W=svg.clientWidth, H=svg.clientHeight; if(!W) return;
+      const a=+amt.value, n=+yrs.value, N=15, max=a*Math.pow(1+IRR,N);
+      const L=48,R=12,T=14,B=26, x=t=>L+(W-L-R)*t/N, y=v=>T+(H-T-B)*(1-v/max);
+      let d='', grid='';
+      for(let t=0;t<=N;t++) d+=(t?'L':'M')+x(t).toFixed(1)+' '+y(a*Math.pow(1+IRR,t)).toFixed(1);
+      [0,max/2,max].forEach(v=>{grid+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.18)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" fill="#CFC8E8" font-size="10" font-family="IBM Plex Mono,monospace">${fm(v)}</text>`;});
+      [0,5,10,15].forEach(t=>{grid+=`<text x="${x(t)}" y="${H-6}" text-anchor="middle" fill="#CFC8E8" font-size="10" font-family="IBM Plex Mono,monospace">${t}y</text>`;});
+      const vn=a*Math.pow(1+IRR,n);
+      svg.innerHTML=grid+`<line x1="${L}" x2="${W-R}" y1="${y(a)}" y2="${y(a)}" stroke="rgba(255,255,255,.45)" stroke-dasharray="3 4"/>`+
+        `<path d="${d}" fill="none" stroke="#C8102E" stroke-width="2.5"/>`+
+        `<line x1="${x(n)}" x2="${x(n)}" y1="${y(vn)}" y2="${H-B}" stroke="#fff" stroke-dasharray="2 3"/>`+
+        `<circle cx="${x(n)}" cy="${y(vn)}" r="6" fill="#C8102E" stroke="#fff" stroke-width="2"/>`;
+    }
+    function update(){
+      const a=+amt.value, n=+yrs.value;
+      $('sc-amt-o').textContent=fm(a); $('sc-yrs-o').textContent=n+(n===1?' year':' years');
+      const m=M[p], uk=a*m.uk, us=a*m.us, top=a*1.84;
+      $('sc-uk').style.width=(uk/top*100)+'%'; $('sc-us').style.width=(us/top*100)+'%'; $('sc-in').style.width=(a/top*100)+'%';
+      $('sc-uk-v').textContent=fm(uk); $('sc-us-v').textContent=fm(us); $('sc-in-v').textContent=fm(a);
+      $('sc-res').innerHTML=`At the ${m.label} multiples, ${fm(a)} returns <b>${fm(uk)}</b> in UK venture against ${fm(us)} in the US: <b>${fm(uk-us)} more</b>.`;
+      const vn=a*Math.pow(1+IRR,n);
+      $('sc-res2').innerHTML=`${fm(a)} compounding at 10.3% a year for ${n} ${n===1?'year':'years'} grows to <b>${fm(vn)}</b>, ${(vn/a).toFixed(2)}&times; the amount invested.`;
+      drawCurve();
+    }
+    sc.querySelectorAll('.pb').forEach(b=>b.addEventListener('click',()=>{p=+b.dataset.p;sc.querySelectorAll('.pb').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));update();}));
+    sc.querySelectorAll('.st').forEach(b=>b.addEventListener('click',()=>{
+      tab=b.dataset.tab; sc.querySelectorAll('.st').forEach(x=>x.setAttribute('aria-selected',x===b?'true':'false'));
+      sc.querySelectorAll('[data-show]').forEach(el=>{el.hidden=el.dataset.show!==tab;}); update();
+    }));
+    amt.addEventListener('input',update); yrs.addEventListener('input',update);
+    const ro=new ResizeObserver(drawCurve); ro.observe($('sc-curve'));
+    update();
+  }
+}
+</script>
+</body></html>
